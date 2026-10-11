@@ -31,6 +31,13 @@ namespace CzpttModel
         public DateTime CZPTTCreation { get; set; }
 
         /// <summary>
+        /// Hlavička obsahující výchozí a cílovou stanici vlaku.
+        /// Prvek není povinný.
+        /// </summary>
+        [XmlElement]
+        public CZPTTHeader CZPTTHeader { get; set; }
+
+        /// <summary>
         /// Informace o vlaku včetně trasy
         /// </summary>
         [XmlElement]

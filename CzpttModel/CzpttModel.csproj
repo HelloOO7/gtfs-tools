@@ -45,6 +45,7 @@
     <Compile Include="CompositeIdentifierPlannedTypes.cs" />
     <Compile Include="CZCanceledPTTMessage.cs" />
     <Compile Include="CZPTTCISMessage.cs" />
+    <Compile Include="CZPTTHeader.cs" />
     <Compile Include="CZPTTInformation.cs" />
     <Compile Include="CZPTTLocation.cs" />
     <Compile Include="JourneyLocationTypeCodeEnum.cs" />
