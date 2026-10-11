@@ -191,11 +191,19 @@ namespace TrainsEditor.CommonLogic
         }
 
         /// <summary>
-        /// Vrátí kód stanice a před ním dva znaky kódující stát (např. CZ5454127)
+        /// Vrátí kód stanice a před ním dva znaky kódující stát (např. CZ54127)
         /// </summary>
         public static string GetLocationWithCountryCode(this CZPTTLocation location)
         {
-            return location.Location.CountryCodeISO + location.Location.LocationPrimaryCode;
+            return location.Location.GetLocationWithCountryCode();
+        }
+
+        /// <summary>
+        /// Vrátí kód stanice a před ním dva znaky kódující stát (např. CZ54127)
+        /// </summary>
+        public static string GetLocationWithCountryCode(this LocationIdent location)
+        {
+            return location.CountryCodeISO + location.LocationPrimaryCode;
         }
 
         /// <summary>

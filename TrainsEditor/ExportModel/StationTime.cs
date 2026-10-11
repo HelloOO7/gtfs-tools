@@ -71,9 +71,11 @@ namespace TrainsEditor.ExportModel
         /// <param name="location">Záznam o zastavení z XML</param>
         /// <param name="czpttMessage">Záznam o celém vlaku</param>
         /// <param name="isWheelchairAccessible">True, pokud je ve vlaku řazen vůz schopný přepravovat vozíčkáře</param>
+        /// <param name="tripOperationType">Typ výkonu spoje ve stanici (např. závlek)</param>
         /// <param name="prevLocation">Předchozí záznam o poloze nebo null, pokud jde o první stanici</param>
         /// <param name="stopDb">Databáze stanic zastávek a dalších bodů</param>
         /// <param name="isFirstOrLastStation">True, pokud jde o první nebo poslední stanici, jinak false</param>
+        /// <param name="currentIntegratedSystem">IDS pro určení přiřazení k integrované lince</param>
         /// <param name="loaderLog">Logování</param>
         public static StationTime Create(CZPTTLocation location, CZPTTCISMessage czpttMessage, bool isWheelchairAccessible, TripOperationType? tripOperationType,
             CZPTTLocation prevLocation, StationDatabase stopDb, bool isFirstOrLastStation, IntegratedSystemsEnum currentIntegratedSystem, ICommonLogger loaderLog)

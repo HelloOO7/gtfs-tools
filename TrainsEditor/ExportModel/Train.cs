@@ -102,6 +102,8 @@ namespace TrainsEditor.ExportModel
             var czpttMessage = trainFile.TrainData;
             var paId = czpttMessage.Identifiers.First(i => i.ObjectType == CompositeIdentifierPlannedType.ObjectTypeEnum.PA);
             var trId = czpttMessage.Identifiers.First(i => i.ObjectType == CompositeIdentifierPlannedType.ObjectTypeEnum.TR);
+            var czpttLocations = czpttMessage.CZPTTInformation.CZPTTLocation;
+            
             var resultTrain = new Train()
             {
                 FileName = trainFile.FileFullPath,
@@ -122,7 +124,7 @@ namespace TrainsEditor.ExportModel
             var tripOperationType = currentIntegratedSystem == IntegratedSystemsEnum.PID ? (TripOperationType?)TripOperationType.Regular : null;
             CZPTTLocation prevLocation = null;
             StationTime prevPublicStationTime = null;
-            foreach (var location in czpttMessage.CZPTTInformation.CZPTTLocation)
+            foreach (var location in czpttLocations)
             {
                 var isLocationFirst = location == czpttMessage.CZPTTInformation.CZPTTLocation.First();
                 var isLocationLast = location == czpttMessage.CZPTTInformation.CZPTTLocation.Last();
@@ -139,6 +141,7 @@ namespace TrainsEditor.ExportModel
                     stationTimes.Add(stationTime);
                 }
 
+                // při změně čísla vlaku, linky nebo dopravního prostředku zlomíme jedno CZPTT na několik samostatných tripů
                 if (prevPublicStationTime != null
                     && (prevPublicStationTime.TrainNumberOnDeparture != stationTime.TrainNumberOnDeparture 
                         || prevPublicStationTime.TrainLineOnDeparture != stationTime.TrainLineOnDeparture
@@ -195,8 +198,22 @@ namespace TrainsEditor.ExportModel
             foreach (var lineTrip in resultTrain.LineTrips)
             {
                 lineTrip.SetPublicPartOfStationTimes(loaderLog);
-                lineTrip.Headsign = resultTrain.StopTimes.LastOrDefault()?.StationName;
-                lineTrip.HeadsignIcons = resultTrain.StopTimes.LastOrDefault()?.StopIcons;
+
+                var foreignDestination = czpttMessage.CZPTTHeader?.CZForeignDestinationLocation;
+
+                if (foreignDestination != null && !czpttLocations.Any(l => l.GetLocationWithCountryCode() == foreignDestination.GetLocationWithCountryCode()))
+                {
+                    // nastavíme headsign na přeshraniční stanici, ovšem pouze pokud není na trase.
+                    // v datech se občas stává, že prvek obsahuje stanici, která na trase je. to je poměrně
+                    // neškodné, je-li tato stanice veřejná, ale často zde je zapsáno například odstavné
+                    // nádraží Praha-jih, které není pro prezentaci cestujícím žádoucí.
+                    lineTrip.Headsign = foreignDestination.PrimaryLocationName;
+                }
+                else
+                {
+                    lineTrip.Headsign = resultTrain.StopTimes.LastOrDefault()?.StationName;
+                    lineTrip.HeadsignIcons = resultTrain.StopTimes.LastOrDefault()?.StopIcons;
+                }
             }
 
             return resultTrain;
