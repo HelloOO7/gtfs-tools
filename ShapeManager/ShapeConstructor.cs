@@ -96,7 +96,7 @@ namespace ShapeManager
             var allLines = CsvFileSerializer.DeserializeFile<CsvPoint>(fileName);
             if (allLines.Count == 0)
             {
-                throw new Exception($"Subor {fileName} neexistuje nebo je prázdný.");
+                throw new Exception($"Soubor {fileName} neexistuje nebo je prázdný.");
             }
 
             foreach (var line in allLines)
