@@ -156,7 +156,11 @@ namespace TrainsEditor
 
         public void LoadTrainFilesCallback(int loadedFilesCount, int totalFilesCount, out bool shouldResume)
         {
-            backgroundWorker.ReportProgress(loadedFilesCount * 100 / totalFilesCount);
+            backgroundWorker.ReportProgress(
+                totalFilesCount > 0
+                    ? loadedFilesCount * 100 / totalFilesCount
+                    : 0
+            );
             shouldResume = !backgroundWorker.CancellationPending;
         }
 
