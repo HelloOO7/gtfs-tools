@@ -218,6 +218,11 @@ namespace TrainsEditor.ViewModel
             LineName = string.Join(" / ", AllLineNames);
 
             Route = trainLocations.First().GetLocationNameAndTime() + " – " + trainLocations.Last().GetLocationNameAndTime();
+            var foreignDestination = TrainData.CZPTTHeader?.CZForeignDestinationLocation;
+            if (foreignDestination != null && foreignDestination.PrimaryLocationName != trainLocations.Last().Location.PrimaryLocationName)
+            {
+                Route += " ( – " + foreignDestination.PrimaryLocationName + ")";
+            }
 
             HasUnsavedChanges = hasUnsavedChanges;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
